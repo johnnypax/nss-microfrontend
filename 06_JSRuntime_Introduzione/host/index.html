@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shell</title>
+    <script src="runtime-loader.js"></script>
+</head>
+
+<body>
+    <h1>Shell</h1>
+
+    <div id="widget-container"></div>
+    <button id="widget-1">W1</button>
+    <button id="widget-2">W2</button>
+    <button id="check">Check</button>
+
+    <script>
+        var variabileTest = "Giovanni"
+
+        document.getElementById("widget-1").onclick = () => {
+            loadMicrofrontend(
+                "http://localhost:8081/widget.js",
+                "renderWidget",
+                "widget-container")
+            .catch(error => {
+                console.log(error)
+            })
+        }
+
+        document.getElementById("widget-2").onclick = () => {
+            loadMicrofrontend(
+                "http://localhost:8081/widget_due.js",
+                "renderWidget",
+                "widget-container")
+            .catch(error => {
+                console.log(error)
+            })
+        }
+
+        document.getElementById("check").onclick = () => {
+            if(window.renderWidget)
+                console.log("Esiste")
+            else
+                console.log("Non esiste")
+        }
+
+        
+    </script>
+
+</body>
+
+</html>
