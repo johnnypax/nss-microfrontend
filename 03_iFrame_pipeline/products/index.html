@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+</head>
+
+<body>
+    <h1>Products</h1>
+
+    <ul id="prods"></ul>
+
+    <script>
+        const list = [
+            { id: 1, name: "Mouse" },
+            { id: 2, name: "Keyboard" },
+            { id: 3, name: "Floppy" },
+        ]
+
+        function render() {
+            const ul = document.getElementById("prods");
+            ul.innerHTML = "";
+            list.forEach(i => {
+                const li = document.createElement("li");
+                li.textContent = i.name + " "
+
+                const btn = document.createElement("button");
+                btn.textContent = "+";
+                btn.onclick = () => {
+                    parent.postMessage(
+                        {
+                            type: "ADD_TO_CART",
+                            payload: i
+                        }, "*")
+                }
+                
+                li.appendChild(btn);
+                ul.appendChild(li);
+            });
+
+        }
+
+        render();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: green;">
+    <h1>Host (Shell)</h1>
+
+    <iframe id="products" src="../products/index.html" width="500" height="400"></iframe>
+    <iframe id="cart" src="../cart/index.html" width="500" height="400"></iframe>
+
+    <script>
+        const products = document.getElementById("products").contentWindow;
+        const cart = document.getElementById("cart").contentWindow;
+
+        window.addEventListener("message", (event) => {
+            const { type, payload } = event.data || {}
+
+            if(type && payload){
+                if(type == "ADD_TO_CART"){
+                    cart.postMessage({
+                        type: "ADD_TO_CART",
+                        payload
+                    }, "*")
+                }
+            }
+        })
+    </script>
+
+</body>
+</html>

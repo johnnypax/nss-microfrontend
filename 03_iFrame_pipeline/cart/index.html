@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+</head>
+
+<body>
+    <h1>Cart</h1>
+
+    <ul id="cart_content"></ul>
+
+    <script>
+        const items = [];
+
+        function render() {
+            const list = document.getElementById("cart_content");
+            list.innerHTML = items.map(i =>
+                "<li>" + i.name + "</li>")
+        }
+
+        window.addEventListener("message", (event) => {
+            if(event.data?.type == "ADD_TO_CART"){
+                items.push(event.data.payload)
+                render();
+            }
+        })
+    </script>
+</body>
+
+</html>

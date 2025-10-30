@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Contenuto</h1>
+
+    <p>Messaggi Host</p>
+    <div id="messaggi"></div>
+    <br />
+
+    <button id="send">Rispondi ad Host</button>
+
+
+    <script>
+        document.getElementById("send").onclick = () => {
+            parent.postMessage("Ciao da iFrame!")
+        }
+
+        window.addEventListener("message", (event) => {
+            console.log(event.data);
+
+            const msg = event.data;
+
+            if(typeof msg == "string")
+                document.getElementById("messaggi").innerHTML += msg;
+        
+        })
+    </script>
+</body>
+</html>

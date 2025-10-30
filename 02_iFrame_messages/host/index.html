@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>Host (Shell)</h1>
+
+    <button id="send">Invia messaggio ad iFrame</button>
+    <br />
+
+    <iframe id="child" src="../contenuto/iframe.html" width="400" height="400" style="border: 1px solid black;"></iframe>
+
+    <br />
+    <h1>Messaggi iFrame</h1>
+    <div id="messaggi"></div>
+
+    <script>
+        const child = document.getElementById("child").contentWindow;
+
+        document.getElementById("send").onclick = () => {
+            child.postMessage("Ciao da Host");
+        }
+
+        window.addEventListener("message", (event) => {
+            console.log(event.data);
+
+            const msg = event.data;
+
+            if(typeof msg == "string")
+                document.getElementById("messaggi").innerHTML += msg;
+        
+        })
+    </script>
+
+</body>
+
+</html>
