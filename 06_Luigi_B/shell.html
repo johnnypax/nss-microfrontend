@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <title>Luigi Demo Shell</title>
+  <script src="https://cdn.jsdelivr.net/npm/@luigi-project/core@2.25.1/luigi.min.js"></script>
+</head>
+<body>
+  <div id="luigi-app"></div>
+
+  <script>
+    Luigi.setConfig({
+      navigation: {
+        nodes: [
+          { pathSegment: 'sender', label: 'Sender', viewUrl: 'http://localhost:8080/sender.html' },
+          { pathSegment: 'receiver', label: 'Receiver', viewUrl: 'http://localhost:8080/receiver.html' }
+        ]
+      },
+      routing: { useHashRouting: true },
+      communication: {
+        customMessages: {
+          'hello-world': {
+            description: 'Test sender → receiver',
+            listener: (msg) => {
+              console.log('Luigi ha ricevuto hello-world:', msg);
+              Luigi.communication.sendCustomMessageToAllWindows({
+                id: 'display-message',
+                data: msg.data
+              });
+            }
+          }
+        },
+        global: {
+          listener: (msg) => {
+            console.log('GLOBAL listener in Luigi:', msg);
+          }
+        }
+      },
+      lifecycleHooks: {
+        luigiAfterInit: () => {
+          console.log('Luigi pronto!');
+          console.log('Verifica communication:', Luigi.config.communication);
+          console.log('Elenco customMessages:', Object.keys(Luigi.config.communication?.customMessages || {}));
+        }
+      }
+    });
+  </script>
+</body>
+</html>

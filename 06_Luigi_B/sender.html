@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <title>Sender Microfrontend</title>
+  <script src="https://cdn.jsdelivr.net/npm/@luigi-project/client@2.25.1/luigi-client.min.js"></script>
+</head>
+<body>
+  <h2>Sender</h2>
+  <input id="text" placeholder="Scrivi qualcosa" />
+  <button id="sendBtn">Invia</button>
+  <script>
+    LuigiClient.addInitListener(() => {
+      console.log('Sender connesso a Luigi');
+    });
+    document.getElementById('sendBtn').addEventListener('click', () => {
+      const text = document.getElementById('text').value || 'Ciao Luigi!';
+      console.log('Sender invia hello-world:', text);
+      LuigiClient.sendCustomMessage({ id: 'hello-world', data: { text } });
+    });
+  </script>
+</body>
+</html>

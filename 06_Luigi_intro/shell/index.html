@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <script src="https://cdn.jsdelivr.net/npm/@luigi-project/core@2.25.1/luigi.min.js"></script>
+
+</head>
+<body>
+
+  <div id="luigi-app"></div>
+
+  <script>
+    window.addEventListener('load', () => {
+      if (!window.Luigi) {
+        console.error('Luigi non è stato caricato!');
+        return;
+      }
+
+      Luigi.setConfig({
+        navigation: {
+            nodes: [
+                {
+                    pathSegment: "react",
+                    label: "Applicazione React",
+                    viewUrl: "http://localhost:3000/"
+                },
+                {
+                    pathSegment: "angular",
+                    label: "Applicazione Angular",
+                    viewUrl: "http://localhost:4200/"
+                },
+                {
+                    pathSegment: "nss",
+                    label: "Applicazione Custom",
+                    viewUrl: "https://bo-paperopoli.entranext.it/Account/ViewModule?ticket=RnppRXp6eEc1WmlHWFdpL1U0bzczdnFkRnJZbW95SlZOUU9hU0hwUmE3dldiREtNZkF4dG5ZdUhsUTFvbk1XRGc1d0c5dXl3aGJhY0UzdGwyVmFtazNXRlBOenJ4ckVsb25oZG5CUSswVDJDM000ZDBIeEdpSXZnTXZWQjA5ekgxU3QxTmlTa1d4UElueFdJK21iTE5ZVUN3bnY2TDZwbGprbmo1end3Qjc0PQ2&modulo=GestioneRuoli"
+                }
+            ]
+        },        
+        routing: { useHashRouting: true },
+      })
+
+    });
+  </script>
+
+</body>
+</html>

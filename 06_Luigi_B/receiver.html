@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <title>Receiver Microfrontend</title>
+  <script src="https://cdn.jsdelivr.net/npm/@luigi-project/client@2.25.1/luigi-client.min.js"></script>
+</head>
+<body>
+  <h2>Receiver</h2>
+  <div id="output">Nessun messaggio</div>
+  <script>
+    LuigiClient.addInitListener(() => {
+      console.log('Receiver connesso a Luigi');
+    });
+    LuigiClient.addCustomMessageListener('display-message', (msg) => {
+      console.log('Receiver ha ricevuto display-message:', msg);
+      document.getElementById('output').innerText = 'Messaggio: ' + (msg.text || JSON.stringify(msg));
+    });
+  </script>
+</body>
+</html>
